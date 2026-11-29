@@ -1,6 +1,82 @@
+// Google Analytics 4 — replace the ID below with your own, then leave it alone.
+(function () {
+  "use strict";
+
+  var MEASUREMENT_ID = "G-RVPCPC1DV8";
+  var enabled = /^G-[A-Z0-9]{8,}$/.test(MEASUREMENT_ID);
+
+  if (enabled) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", MEASUREMENT_ID, { send_page_view: true });
+    var script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(MEASUREMENT_ID);
+    document.head.appendChild(script);
+  }
+
+  window.aymTrack = function (name, params) {
+    if (!enabled || typeof window.gtag !== "function") return;
+    window.gtag("event", name, params || {});
+  };
+})();
+
 // AYM site — small progressive enhancements (no dependencies)
 (function () {
   "use strict";
+
+  function gaPage() {
+    return window.location.pathname.split("/").pop() || "index.html";
+  }
+
+  function gaLabel(element) {
+    var text = (element.textContent || element.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim();
+    return text.slice(0, 80) || "(no label)";
+  }
+
+  window.aymTrack("page_ready", { page: gaPage() });
+
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    if (!target || !target.closest) return;
+    var link = target.closest("a");
+    if (link) {
+      var href = link.getAttribute("href") || "";
+      var type = "internal";
+      if (/^mailto:/i.test(href)) type = "email";
+      else if (/^tel:/i.test(href)) type = "phone";
+      else if (href.charAt(0) === "#") type = "anchor";
+      else if (/^https?:\/\//i.test(href) && link.hostname !== window.location.hostname) type = "external";
+      window.aymTrack("link_click", {
+        page: gaPage(),
+        link_type: type,
+        link_text: gaLabel(link),
+        link_url: href.slice(0, 120)
+      });
+    }
+    var button = target.closest("button");
+    if (button) {
+      window.aymTrack("button_click", {
+        page: gaPage(),
+        button_text: gaLabel(button)
+      });
+    }
+  });
+
+  var scrollMarks = [25, 50, 75, 90];
+  var scrollSeen = {};
+  window.addEventListener("scroll", function () {
+    var height = document.documentElement.scrollHeight - window.innerHeight;
+    if (height <= 0) return;
+    var percent = Math.round((window.pageYOffset / height) * 100);
+    scrollMarks.forEach(function (mark) {
+      if (percent >= mark && !scrollSeen[mark]) {
+        scrollSeen[mark] = true;
+        window.aymTrack("scroll_depth", { page: gaPage(), percent: mark });
+      }
+    });
+  }, { passive: true });
 
   // Mobile navigation toggle
   var toggle = document.querySelector(".nav-toggle");
@@ -18,6 +94,7 @@
     var panels = document.querySelectorAll("[data-focus-panel]");
     function activateFocusTab(chip, moveFocus) {
       var key = chip.getAttribute("data-focus");
+      window.aymTrack("focus_tab_select", { page: gaPage(), tab: key });
       chips.forEach(function (c) {
         var active = c === chip;
         c.classList.toggle("is-active", active);
@@ -91,17 +168,21 @@
 
     heroRotationButton.addEventListener("click", function () {
       heroRotation = !heroRotation;
+      window.aymTrack("hero_control", { page: gaPage(), action: heroRotation ? "play" : "pause" });
       updateHeroRotationButton();
       scheduleHeroAdvance();
     });
     heroCarousel.querySelector("[data-hero-prev]").addEventListener("click", function () {
+      window.aymTrack("hero_control", { page: gaPage(), action: "previous" });
       showHeroSlide(heroIndex - 1);
     });
     heroCarousel.querySelector("[data-hero-next]").addEventListener("click", function () {
+      window.aymTrack("hero_control", { page: gaPage(), action: "next" });
       showHeroSlide(heroIndex + 1);
     });
     heroDots.forEach(function (dot) {
       dot.addEventListener("click", function () {
+        window.aymTrack("hero_control", { page: gaPage(), action: "dot", slide: Number(dot.getAttribute("data-hero-to")) + 1 });
         showHeroSlide(Number(dot.getAttribute("data-hero-to")));
       });
     });
@@ -168,6 +249,7 @@
   tiers.forEach(function (t) {
     t.addEventListener("click", function () {
       var a = t.getAttribute("data-amount") || "";
+      window.aymTrack("donate_amount_select", { page: gaPage(), amount: a || "custom" });
       // Keep every tier with the same amount highlighted (hero picker + full list)
       tiers.forEach(function (x) {
         x.classList.toggle("is-active", x.getAttribute("data-amount") === a);
@@ -183,6 +265,11 @@
         tiers.forEach(function (x) { x.classList.remove("is-active"); });
       }
       refreshCta();
+    });
+    tierInput.addEventListener("change", function () {
+      if (tierInput.value) {
+        window.aymTrack("donate_amount_select", { page: gaPage(), amount: "custom" });
+      }
     });
   }
 
@@ -222,6 +309,7 @@
     methodBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         var key = btn.getAttribute("data-method");
+        window.aymTrack("donate_method_select", { page: gaPage(), method: key });
         methodBtns.forEach(function (b) { b.classList.remove("is-active"); });
         btn.classList.add("is-active");
         methodPanels.forEach(function (p) {
@@ -236,6 +324,12 @@
   if (methodCta) {
     methodCta.addEventListener("click", function (e) {
       e.preventDefault();
+      var method = document.querySelector("[data-method].is-active");
+      window.aymTrack("donate_cta_click", {
+        page: gaPage(),
+        method: method ? method.getAttribute("data-method") : "none",
+        amount: selectedAmount().label || (selectedAmount().isMonthly ? "monthly" : "none")
+      });
       openPaymentDetails();
     });
   }
@@ -248,6 +342,16 @@
       if (event.target === paymentDialog) {
         if (paymentDialog.close) paymentDialog.close();
         else paymentDialog.removeAttribute("open");
+      }
+      var continueLink = event.target.closest("[data-payment-action]");
+      if (continueLink) {
+        var chosen = document.querySelector("[data-method].is-active");
+        var chosenAmount = selectedAmount();
+        window.aymTrack("donate_continue_click", {
+          page: gaPage(),
+          method: chosen ? chosen.getAttribute("data-method") : "none",
+          amount: chosenAmount.label || (chosenAmount.isMonthly ? "monthly" : "none")
+        });
       }
       var copy = event.target.closest("[data-copy]");
       if (copy) {
@@ -273,6 +377,7 @@
   if (tabButtons.length) {
     tabButtons.forEach(function (btn) {
       btn.addEventListener("click", function () {
+        window.aymTrack("tab_select", { page: gaPage(), tab: btn.getAttribute("data-tab") });
         var group = btn.getAttribute("data-tab-group");
         var btns = group
           ? document.querySelectorAll('[data-tab][data-tab-group="' + group + '"]')
@@ -293,6 +398,7 @@
   document.querySelectorAll("form[data-demo]").forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      window.aymTrack("form_submit", { page: gaPage(), form: "demo", status: "submitted" });
       var note = form.querySelector("[data-form-note]");
       if (note) {
         note.hidden = false;
@@ -305,6 +411,8 @@
   document.querySelectorAll("form[data-web3forms]").forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      var formName = form.getAttribute("data-form-name") || form.id || gaPage();
+      window.aymTrack("form_submit", { page: gaPage(), form: formName, status: "attempt" });
       var note = form.querySelector("[data-form-note]");
       var button = form.querySelector('button[type="submit"]');
       var original = button ? button.textContent : "";
@@ -335,11 +443,14 @@
             throw new Error(result.json.message || "Submission failed");
           }
           form.reset();
+          window.aymTrack("form_submit", { page: gaPage(), form: formName, status: "success" });
+          window.aymTrack("form_submit_success", { page: gaPage(), form: formName });
           if (note) {
             note.textContent = form.getAttribute("data-success-note") || "Thanks! Your message has been sent. We'll get back to you soon.";
           }
         })
         .catch(function () {
+          window.aymTrack("form_submit", { page: gaPage(), form: formName, status: "error" });
           if (note) {
             note.textContent = "Sorry, something went wrong. Please email info@aym-inc.org directly.";
           }
@@ -363,6 +474,7 @@
         btns.forEach(function (x) { x.classList.remove("is-active"); });
         b.classList.add("is-active");
         var f = b.getAttribute("data-filter");
+        window.aymTrack("filter_select", { page: gaPage(), filter: f });
         if (!list) return;
         list.querySelectorAll("[data-role]").forEach(function (card) {
           var tags = (card.getAttribute("data-role") || "").split(/\s+/);
@@ -375,6 +487,7 @@
   // Demo actions (store cart / load-more): explain instead of a dead click
   document.querySelectorAll("[data-demo-msg]").forEach(function (b) {
     b.addEventListener("click", function () {
+      window.aymTrack("demo_action", { page: gaPage(), action: (b.getAttribute("data-demo-msg") || "").slice(0, 80) });
       var scope = b.closest("section") || document;
       var note = scope.querySelector("[data-demo-note]");
       if (note) {
@@ -387,6 +500,7 @@
   // Copy-to-clipboard buttons (crypto address)
   document.querySelectorAll("[data-copy]").forEach(function (btn) {
     btn.addEventListener("click", function () {
+      window.aymTrack("copy_click", { page: gaPage(), item: "donation_address" });
       var text = btn.getAttribute("data-copy") || "";
       var panel = btn.closest("[data-method-panel]") || document;
       var note = panel.querySelector("[data-copy-note]");
@@ -623,12 +737,25 @@
 
     // events
     if (next) next.addEventListener("click", function () {
-      if (validatePanel(panels[current])) show(current + 1);
-      else if (errorBox) { errorBox.hidden = false; errorBox.textContent = "Please fix the highlighted fields before continuing."; }
+      if (validatePanel(panels[current])) {
+        window.aymTrack("volunteer_step", { page: gaPage(), step: current + 2, total: total });
+        show(current + 1);
+      } else {
+        window.aymTrack("volunteer_validation_error", { page: gaPage(), step: current + 1 });
+        if (errorBox) { errorBox.hidden = false; errorBox.textContent = "Please fix the highlighted fields before continuing."; }
+      }
     });
-    if (back) back.addEventListener("click", function () { show(current - 1); });
+    if (back) back.addEventListener("click", function () {
+      window.aymTrack("volunteer_step", { page: gaPage(), step: current, total: total });
+      show(current - 1);
+    });
     indicators.forEach(function (ind, i) {
-      ind.addEventListener("click", function () { if (i < current) show(i); });
+      ind.addEventListener("click", function () {
+        if (i < current) {
+          window.aymTrack("volunteer_step", { page: gaPage(), step: i + 1, total: total });
+          show(i);
+        }
+      });
     });
 
     form.addEventListener("input", function (e) {
@@ -650,6 +777,7 @@
         if (!validatePanel(panels[i])) { badIndex = i; break; }
       }
       if (badIndex > -1) {
+        window.aymTrack("volunteer_validation_error", { page: gaPage(), step: badIndex + 1 });
         show(badIndex, { scroll: true });
         if (errorBox) { errorBox.hidden = false; errorBox.textContent = "Please fix the highlighted fields before submitting."; }
         var bad = panels[badIndex].querySelector(".is-invalid input, .is-invalid select, .is-invalid textarea");
@@ -671,6 +799,7 @@
         payload[key] = value;
       });
       payload.reference = reference;
+      window.aymTrack("volunteer_application_submit", { page: gaPage(), status: "attempt", steps: total });
       var originalLabel = submit ? submit.textContent : "";
       if (submit) { submit.disabled = true; submit.textContent = "Sending…"; }
       if (errorBox) errorBox.hidden = true;
@@ -687,6 +816,8 @@
         })
         .then(function () {
           try { localStorage.removeItem(storeKey); } catch (err) {}
+          window.aymTrack("volunteer_application_submit", { page: gaPage(), status: "success", steps: total });
+          window.aymTrack("volunteer_application_success", { page: gaPage(), steps: total });
           if (done) {
             form.hidden = true;
             done.hidden = false;
@@ -701,6 +832,7 @@
           }
         })
         .catch(function () {
+          window.aymTrack("volunteer_application_submit", { page: gaPage(), status: "error", steps: total });
           if (submit) { submit.disabled = false; submit.textContent = originalLabel; }
           if (errorBox) {
             errorBox.hidden = false;

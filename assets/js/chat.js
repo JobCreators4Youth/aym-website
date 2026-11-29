@@ -6,6 +6,11 @@
   var history = [];
   var pending = false;
   var greeted = false;
+  var page = window.location.pathname.split("/").pop() || "index.html";
+
+  function ga(name, params) {
+    if (typeof window.aymTrack === "function") window.aymTrack(name, params);
+  }
 
   try {
     var saved = JSON.parse(sessionStorage.getItem(STORE_KEY) || "[]");
@@ -254,6 +259,7 @@
     window.setTimeout(function () {
       if (typing.parentNode) typing.parentNode.remove();
       var answer = answerLocally(text);
+      ga("chat_answer", { page: page, answered: /I don't have that detail/.test(answer) ? "no" : "yes" });
       bubble("bot", answer);
       addAssistant(answer);
       setPending(false);
@@ -269,6 +275,7 @@
 
   function open() {
     panel.hidden = false;
+    ga("chat_open", { page: page });
     launcher.setAttribute("aria-expanded", "true");
     if (!history.length) {
       greeting();
@@ -280,6 +287,7 @@
 
   function close() {
     panel.hidden = true;
+    ga("chat_close", { page: page });
     launcher.setAttribute("aria-expanded", "false");
     launcher.focus();
   }
@@ -297,12 +305,17 @@
   if (suggest) {
     suggest.addEventListener("click", function (event) {
       var btn = event.target.closest("button[data-q]");
-      if (btn) send(btn.getAttribute("data-q"));
+      if (btn) {
+        ga("chat_suggestion", { page: page, question: btn.getAttribute("data-q") });
+        send(btn.getAttribute("data-q"));
+      }
     });
   }
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
+    var length = input.value.trim().length;
+    ga("chat_message_sent", { page: page, length: length < 20 ? "short" : (length < 100 ? "medium" : "long") });
     send(input.value);
   });
 

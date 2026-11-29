@@ -15,7 +15,7 @@ An open-source revamp of the official African Youth Movement (AYM) website. Buil
 └── _tools/               # Build and QA scripts (Python 3, standard library only)
 ```
 
-The site is fully static: no build step is required to view it, and there are no third-party JavaScript or CSS dependencies at runtime — only webfonts are pulled from Google Fonts.
+The site is fully static: no build step is required to view it, and there are no third-party JavaScript or CSS dependencies at runtime — only webfonts are pulled from Google Fonts, plus Google Analytics when a measurement ID is configured.
 
 ## Development
 
@@ -57,6 +57,10 @@ python _tools/audit_check.py      # 12 content audits (see below)
 `audit_check.py` covers donate CTA routing, YouTube links, dead `href="#"` links, "click here" link text, button capitalisation, hero layout, the founder link, volunteer roles and filters, ecotourism imagery, donate area links, store actions, and the multi-step volunteer application form.
 
 Run the checks before opening a pull request — they are the fastest way to catch a broken link or a malformed page.
+
+## Analytics
+
+Google Analytics 4 is wired into `assets/js/main.js`, which every page already loads. The configured measurement ID is `G-RVPCPC1DV8`; replace it in `assets/js/main.js` if you move to a different GA4 property. A placeholder ID disables tracking. Every page sends a page view plus events for link and button clicks, scroll depth, focus tabs, carousel controls, donation steps, filters, form results, volunteer application steps and assistant interactions.
 
 ## Deployment
 
