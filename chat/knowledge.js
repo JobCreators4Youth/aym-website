@@ -161,12 +161,9 @@ GET INVOLVED — FUNDRASE
 
 IMPACT STORE
 - Page: store.html.
-- Current featured item: AYM Heritage Collegiate T-Shirt — Est. 2000.
-- Price: $23.50–$27.50, with multiple variants.
-- Secure checkout supports major cards and digital wallets.
-- Items ship from the United States; shipping times and rates are confirmed at checkout.
-- Contact AYM within 30 days to arrange a return or exchange.
-- Proceeds support youth-led programs and enterprises.
+- The Impact Store is coming soon; merchandise, checkout, shipping, and return details are not yet published.
+- Do not quote prices, payment methods, shipping times, or return terms.
+- Supporters can contribute through donate.html while the store is being prepared.
 
 EVENTS
 - Page: events.html.
@@ -215,7 +212,7 @@ INTENT PLAYBOOK
 - "Can I volunteer remotely?" Yes, many roles are remote; link volunteer.html.
 - "What is the fellowship?" One-year placement, four tracks, Sierra Leone plus online, outcomes; link volunteer-fellowship.html.
 - "Can I start a chapter?" Yes, individuals or small groups, no cost, toolkit and support; link chapter.html.
-- "What does the store sell?" Featured shirt, price range, shipping, returns, proceeds; link store.html.
+- "What does the store sell?" Say the Impact Store is coming soon, do not quote products or prices, and link store.html.
 - "When is the next event?" Say that dates not published are TBA and link events.html. Never invent a date.
 - "Who leads AYM?" Give the named leaders and link about-team.html.
 - "What is Askia the Great?" Give the name-origin fact only; do not expand into unrelated history.

@@ -382,7 +382,7 @@ LANDING = hero_page(
   "Africa Speaks. The World Listens.",
   "Voices of the Emerging Africa is a global media and engagement initiative of the Twenty-First Century African Youth Movement, Inc. (AYM), a U.S.-registered nonprofit organization.",
   "assets/img/landing-page01-3.png", "Home",
-  actions='<a class="btn btn--accent btn--lg" href="blog.html">Watch Our Stories</a>'
+  actions='<a class="btn btn--accent btn--lg" href="blog.html">Our Stories</a>'
           '<a class="btn btn--ghost btn--lg" href="share-your-story.html">Share Your Voice</a>'
           '<a class="btn btn--ghost btn--lg" href="volunteer.html">Join the Movement</a>',
   cls=" hero--home-nav",
@@ -611,7 +611,7 @@ TEAM = hero_page(
   "assets/img/about2-1.png", "About / Team"
 ) + f"""
 <section class="section">
-  <div class="container split">
+  <div class="container">
     <div>
       <span class="eyebrow">Our Founder</span>
       <h2>The Legacy of Askia the Great</h2>
@@ -620,7 +620,6 @@ TEAM = hero_page(
       <p class="muted">By drawing on this legacy, AYM treats African youth as active leaders today—capable of driving immediate social and economic progress.</p>
       <div class="pullquote">"AYM is a movement to harness the energy, creativity, and determination of African youth, treating them as active leaders today who can drive immediate social and economic progress."</div>
     </div>
-    <div class="split__media"><img src="assets/img/about2-0.png" alt="Abu-Hassan Koroma, Founder"></div>
   </div>
 </section>
 
@@ -1349,74 +1348,22 @@ page("chapter.html", "Start an AYM Chapter", "Bring the African Youth Movement t
 # ==========================================================================
 # PAGE: STORE
 # ==========================================================================
-PRODUCTS = [
-  ("AYM Heritage Collegiate T-Shirt — Est. 2000","From $23.50","assets/img/store-1.png","Clothing",False),
-  ("AYM Logo Cap — Est. 2000","$20.00","assets/img/store-0.png","Clothing",True),
-  ("AYM Mission Mug","$12.00","assets/img/image-36-0.png","Mugs",True),
-  ("AYM Spirit Tote Bag","$18.00","assets/img/image-38-0.png","Bags",True),
-  ("AYM Pin Button Set","$8.00","","Accessories",True),
-  ("AYM Sticker Pack","$5.00","","Accessories",True),
-  ("AYM Laptop Sleeve","$28.00","","Accessories",True),
-  ("AYM Water Bottle","$16.00","","Accessories",True),
-  ("AYM Spiral Notebook","$10.00","","Stationery",True),
-  ("AYM Tapestry","$30.00","","Home",True),
-]
-cart_msg = ("Demo store \u2014 the shopping cart isn\u2019t connected yet. "
-            "Link this button to your eCommerce provider (WooCommerce, Shopify Buy Button or Snipcart) to take real orders.")
-product_cards = "".join(
-  f'<article class="card" data-role="{c.lower()}">'
-  + (f'<img class="card__img" src="{img}" alt="{t}" loading="lazy">' if img
-     else '<div class="card__img card__img--placeholder" aria-hidden="true"></div>')
-  + f'<div class="card__body"><div class="card__tag">{c}{" · Sample listing" if sample else ""}</div>'
-  f'<h3 class="card__title">{t}</h3><p class="price">{p}</p>'
-  f'<button type="button" class="btn btn--outline btn--block" data-demo-msg="{cart_msg}">Add to Cart</button>'
-  f'</div></article>'
-  for t, p, img, c, sample in PRODUCTS
-)
 STORE = hero_page(
   "Impact Store",
-  "Each Purchase <em>Gives Purpose</em>",
-  "Every item you buy supports youth-led programs, enterprises, and community projects across Africa.",
-  "assets/img/store-0.png", "Store",
-  actions='<a class="btn btn--accent" href="#shop">Shop Now</a>'
-) + f"""
+  "Coming <em>Soon</em>",
+  "We're preparing a curated collection of AYM merchandise and community-made goods. Check back here when the store opens.",
+  "assets/img/store-0.png", "Store"
+) + """
 <section class="section" id="shop">
-  <div class="container">
-    <div class="section__head"><span class="eyebrow">Shop by category</span><h2>Clothing Â· Mugs Â· Bags Â· More</h2></div>
-    <div class="chips mb-2" data-filters>
-      <button class="chip is-active" data-filter="all">All</button>
-      <button class="chip" data-filter="clothing">Clothing</button>
-      <button class="chip" data-filter="mugs">Mugs</button>
-      <button class="chip" data-filter="bags">Bags</button>
-      <button class="chip" data-filter="accessories">Accessories</button>
-      <button class="chip" data-filter="stationery">Stationery</button>
-      <button class="chip" data-filter="home">Home</button>
-    </div>
-    <div class="grid grid-4" data-filter-list>{product_cards}</div>
-    <div class="center mt-3"><button class="btn btn--outline" data-demo-msg="All available items are already shown.">Load More</button></div>
-    <p class="cta-note" data-demo-note hidden></p>
-    <p class="small muted center mt-1">Sample listings are shown for design review only. The live shop currently lists the AYM Heritage Collegiate T-Shirt at $23.50–$27.50.</p>
+  <div class="container center">
+    <span class="eyebrow">Coming soon</span>
+    <h2>The Impact Store is on its way</h2>
+    <p class="lead">Shopping and checkout details will be shared here when the store launches. In the meantime, you can support the mission directly.</p>
+    <p class="mt-2"><a class="btn btn--brand" href="donate.html">Support the Mission →</a></p>
   </div>
 </section>
-
-<section class="section section--cream">
-  <div class="container">
-    <div class="section__head center"><span class="eyebrow">Inspirations</span><h2>See how the movement looks</h2></div>
-    <div class="grid grid-4">
-      <img class="gallery__img" src="assets/img/section-1-0.png" alt="">
-      <img class="gallery__img" src="assets/img/section-1-1.png" alt="">
-      <img class="gallery__img" src="assets/img/section-1-2.png" alt="">
-      <img class="gallery__img" src="assets/img/section-1-3.png" alt="">
-    </div>
-  </div>
-</section>
-""" + faq([
-  ("How do my purchases help?", "Proceeds from the Impact Store support youth-led programs and enterprises."),
-  ("What payment methods are accepted?", "Secure checkout supports major cards and digital wallets."),
-  ("When will my order ship?", "Shipping times and rates are confirmed at checkout. Items ship from the United States."),
-  ("Can I return an item?", "Contact us within 30 days and we'll help arrange a return or exchange."),
-]) + CONTACT_CTA
-page("store.html", "Impact Store", "Shop AYM merchandise. Each purchase gives purpose and supports youth-led programs.", STORE, "store")
+""" + CONTACT_CTA
+page("store.html", "Impact Store — Coming Soon", "The AYM Impact Store is coming soon. Check back for merchandise and community-made goods.", STORE, "store")
 
 print("chapter/store done")
 
