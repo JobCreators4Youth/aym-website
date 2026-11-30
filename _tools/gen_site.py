@@ -838,7 +838,7 @@ VOL = hero_page(
 page("volunteer.html", "Volunteer", "Volunteer with AYM and drive real impact across Africa.", VOL, "volunteer")
 
 # ==========================================================================
-# PAGE: VOLUNTEER-APPLY  (robust, multi-step application form)
+# PAGE: VOLUNTEER-APPLY  (links to the Google Form application)
 # ==========================================================================
 _role_opts = "".join(f'<option>{t}</option>' for t, *_ in VOL_ROLES)
 _role_opts += '<option>Not sure yet &mdash; help me choose</option>'
@@ -880,129 +880,22 @@ _heard_opts = "".join(
 APPLY = hero_page(
   "Volunteer Application",
   "Submit Your <em>Application</em>",
-  "Five short steps. Your progress is saved as you go, so you can pause and come back at any time.",
+  "Complete the short application form and our volunteer team will be in touch.",
   "assets/img/volunteer-0.png", "Get Involved / Volunteer / Apply",
-  actions='<a class="btn btn--ghost btn--lg" href="#apply">Start Application</a>'
+  actions='<a class="btn btn--accent btn--lg" href="https://docs.google.com/forms/d/e/1FAIpQLScsHtJbTIk4SqPy2xbkyR6PG7fG7P8aHq2pp594Fxto2mFarg/viewform" target="_blank" rel="noopener noreferrer">Start Application</a>'
 ) + f"""
 <section class="section" id="apply">
-  <div class="container">
-    <div class="section__head center"><span class="eyebrow">Application</span><h2>Volunteer application form</h2>
-      <p class="lead">Fields marked <span class="req">*</span> are required. Nothing is submitted until the final step.</p>
-    </div>
-
-    <noscript>
-      <p class="cta-note">JavaScript is turned off, so all five steps are shown together below. Please complete every field marked <span class="req">*</span>, or email your application to <a href="mailto:info@aym-inc.org">info@aym-inc.org</a>.</p>
-      <style>
-        .apply__steps,.apply__progress{{display:none}}
-        .apply__panel[hidden]{{display:block}}
-        .apply__panel[data-step="5"]{{display:none}}
-        .apply__nav [data-apply-back],.apply__nav [data-apply-next]{{display:none}}
-        .apply__nav [data-apply-submit]{{display:inline-flex;margin-left:0}}
-      </style>
-    </noscript>
-
-    <form class="apply" action="https://api.web3forms.com/submit" method="POST" data-apply novalidate>
-      <input type="hidden" name="access_key" value="1afd7c99-a77e-4aab-9fac-111a25871653">
-      <input type="hidden" name="from_name" value="AYM Website">
-      <input type="hidden" name="subject" value="Volunteer application from AYM website">
-      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
-      <ol class="apply__steps" data-apply-steps aria-label="Application progress">
-        <li class="apply__step is-active" data-step-indicator="1"><span class="apply__dot">1</span><span class="apply__label">About you</span></li>
-        <li class="apply__step" data-step-indicator="2"><span class="apply__dot">2</span><span class="apply__label">Role &amp; skills</span></li>
-        <li class="apply__step" data-step-indicator="3"><span class="apply__dot">3</span><span class="apply__label">Availability</span></li>
-        <li class="apply__step" data-step-indicator="4"><span class="apply__dot">4</span><span class="apply__label">Motivation</span></li>
-        <li class="apply__step" data-step-indicator="5"><span class="apply__dot">5</span><span class="apply__label">Review</span></li>
-      </ol>
-      <div class="apply__progress"><span data-apply-bar style="width:20%"></span></div>
-
-      <div class="apply__panels">
-        <fieldset class="apply__panel is-active" data-step="1" aria-label="About you">
-          <legend class="apply__legend">Tell us about you</legend>
-          <div class="grid grid-2">
-            <label>First name <span class="req">*</span><input type="text" name="first" placeholder="First name" autocomplete="given-name" required></label>
-            <label>Last name <span class="req">*</span><input type="text" name="last" placeholder="Last name" autocomplete="family-name" required></label>
-          </div>
-          <div class="grid grid-2">
-            <label>Email <span class="req">*</span><input type="email" name="email" placeholder="you@example.com" autocomplete="email" required></label>
-            <label>Phone <span class="small muted">(optional)</span><input type="tel" name="phone" placeholder="+1 555 000 0000" autocomplete="tel"></label>
-          </div>
-          <div class="grid grid-2">
-            <label>Country <span class="req">*</span><select name="country" required><option value="">Select a country</option>{_country_opts}</select></label>
-            <label>City / region<input type="text" name="city" placeholder="City or region"></label>
-          </div>
-          <label>Date of birth <span class="req">*</span>
-            <input type="date" name="dob" required data-minage="16" data-error="You must be at least 16 to volunteer with AYM.">
-            <span class="small muted">You must be 16 or older to apply.</span>
-          </label>
-        </fieldset>
-
-        <fieldset class="apply__panel" data-step="2" aria-label="Role and skills" hidden>
-          <legend class="apply__legend">Choose your role and skills</legend>
-          <label>Which role interests you most? <span class="req">*</span>
-            <select name="role" required><option value="">Select a role</option>{_role_opts}</select>
-          </label>
-          <fieldset class="choice-group"><legend>Your top skills <span class="small muted">(select any)</span></legend>{_skill_opts}</fieldset>
-          <div class="grid grid-2">
-            <label>Experience level<select name="experience"><option value="">Select</option>{_exp_opts}</select></label>
-            <label>Portfolio / LinkedIn / website <span class="small muted">(optional)</span><input type="url" name="portfolio" placeholder="https://"></label>
-          </div>
-        </fieldset>
-
-        <fieldset class="apply__panel" data-step="3" aria-label="Availability" hidden>
-          <legend class="apply__legend">Your availability</legend>
-          <fieldset class="choice-group"><legend>How much time can you commit? <span class="req">*</span></legend>{_comm_opts}</fieldset>
-          <fieldset class="choice-group"><legend>How would you like to volunteer? <span class="req">*</span></legend>{_mode_opts}</fieldset>
-          <div class="grid grid-2">
-            <label>Preferred start date<input type="date" name="start"></label>
-            <label>Time zone<select name="timezone"><option value="">Select a time zone</option>{_tz_opts}</select></label>
-          </div>
-        </fieldset>
-
-        <fieldset class="apply__panel" data-step="4" aria-label="Motivation and background" hidden>
-          <legend class="apply__legend">Motivation &amp; background</legend>
-          <label>Why do you want to volunteer with AYM? <span class="req">*</span>
-            <textarea name="why" rows="5" placeholder="Tell us what motivates you (at least a few sentences)..." required data-minchars="40" data-error="Please write at least 40 characters so we can get to know you."></textarea>
-            <span class="small muted" data-count-for="why">0 characters</span>
-          </label>
-          <div class="grid grid-2">
-            <label>How did you hear about us?<select name="heard"><option value="">Select</option>{_heard_opts}</select></label>
-            <label>Reference name <span class="small muted">(optional)</span><input type="text" name="refname" placeholder="Name of a reference"></label>
-          </div>
-          <label>Reference email <span class="small muted">(optional)</span><input type="email" name="refemail" placeholder="reference@example.com"></label>
-          <label class="checkbox"><input type="checkbox" name="consent_bg" required> I understand a basic background check is part of onboarding. <span class="req">*</span></label>
-          <label class="checkbox"><input type="checkbox" name="consent_coc" required> I agree to AYM's code of conduct and privacy policy. <span class="req">*</span></label>
-        </fieldset>
-
-        <fieldset class="apply__panel" data-step="5" aria-label="Review and submit" hidden>
-          <legend class="apply__legend">Review your application</legend>
-          <p class="lead">Please check everything below. Use <strong>Back</strong> to make changes.</p>
-          <div class="review" data-review></div>
-          <label class="checkbox"><input type="checkbox" name="confirm" required> I confirm the information above is accurate and complete. <span class="req">*</span></label>
-        </fieldset>
-      </div>
-
-      <p class="apply__error" data-apply-error hidden role="alert"></p>
-
-      <div class="apply__nav">
-        <button type="button" class="btn btn--outline" data-apply-back hidden>&larr; Back</button>
-        <span class="small muted apply__saved" data-apply-saved hidden></span>
-        <button type="button" class="btn btn--accent" data-apply-next>Next step &rarr;</button>
-        <button type="submit" class="btn btn--accent" data-apply-submit hidden>Submit application</button>
-      </div>
-    </form>
-
-    <div class="success" data-apply-done hidden>
-      <div class="success__ico">&#10003;</div>
-      <h2>Application received</h2>
-      <p>Thank you, <strong data-apply-name>friend</strong>. We've recorded your interest and our volunteer team will be in touch.</p>
-      <p class="small muted">Your application has been delivered to AYM's volunteer team. We'll be in touch at <strong data-apply-email></strong>. Your reference is <code data-apply-ref></code>.</p>
-      <div class="flex"><a class="btn btn--brand" href="focus-ecotourism.html">Explore Our Work</a><a class="btn btn--outline" href="donate.html">Donate Instead</a></div>
-    </div>
+  <div class="container center">
+    <span class="eyebrow">Application</span>
+    <h2>Volunteer application form</h2>
+    <p class="lead">The application opens in a new tab as a Google Form. Tell us about your skills, interests, and availability, and our volunteer team will follow up.</p>
+    <p class="mt-2"><a class="btn btn--accent btn--lg" href="https://docs.google.com/forms/d/e/1FAIpQLScsHtJbTIk4SqPy2xbkyR6PG7fG7P8aHq2pp594Fxto2mFarg/viewform" target="_blank" rel="noopener noreferrer">Start Application</a></p>
+    <p class="small muted">Prefer email? Contact <a href="mailto:info@aym-inc.org">info@aym-inc.org</a>.</p>
   </div>
 </section>
 """
 page("volunteer-apply.html", "Volunteer Application",
-     "Apply to volunteer with the Twenty-First Century African Youth Movement using our five-step application form.",
+     "Apply to volunteer with the Twenty-First Century African Youth Movement through our Google Form application.",
      APPLY, "volunteer")
 
 # ==========================================================================
@@ -1261,7 +1154,7 @@ CHAPTER = hero_page(
   "Bring the African Youth Movement to your city or country. Document community stories, develop practical ideas and collaborate under approved standards. Participation does not create an AYM legal chapter or authorize fundraising in AYM's name; independent community groups may partner without becoming official chapters.",
   "assets/img/aym-chapter-0.png", "About / Chapter",
   actions='<a class="btn btn--ghost" href="#network">Find an Existing Chapter</a>'
-          '<a class="btn btn--accent" href="contact.html">Apply to Start a Chapter</a>'
+          '<a class="btn btn--accent" href="https://docs.google.com/forms/d/e/1FAIpQLSe08oqcJLxRdHqwLXNRJChOa4XY9rj7rYFEo2MOFmsrSRPc3Q/viewform" target="_blank" rel="noopener noreferrer">Apply to Start a Chapter</a>'
 ) + f"""
 <section class="section">
   <div class="container">

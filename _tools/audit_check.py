@@ -98,16 +98,16 @@ s = read('store.html')
 print('  Add to Cart buttons:', s.count('data-demo-msg'), '| href="#":', s.count('href="#"'))
 print('  product cards:', s.count('data-role="'))
 
-print('=== 12. Volunteer application form (multi-step) ===')
+print('=== 12. Volunteer application form (Google Form) ===')
 ap = read('volunteer-apply.html')
-js = open(os.path.join(OUT, 'assets', 'js', 'main.js'), encoding='utf-8').read()
-print('  steps:', len(re.findall(r'data-step="\d"', ap)))
-print('  step indicators:', len(re.findall(r'data-step-indicator', ap)))
-print('  required fields:', len(re.findall(r'\brequired\b', ap)))
-print('  nav hooks (back/next/submit):',
-      all(x in ap for x in ['data-apply-back', 'data-apply-next', 'data-apply-submit']))
-print('  review + success panels:', 'data-review' in ap and 'data-apply-done' in ap)
-print('  validation logic in JS:', 'validatePanel' in js)
-print('  draft autosave in JS:', 'localStorage' in js)
-print('  no external form action:', 'action=' not in ap)
+print('  Google Form link:',
+      'https://docs.google.com/forms/d/e/1FAIpQLScsHtJbTIk4SqPy2xbkyR6PG7fG7P8aHq2pp594Fxto2mFarg/viewform' in ap)
+print('  opens in new tab:', 'target="_blank"' in ap)
+print('  custom form removed:', 'data-apply' not in ap and 'api.web3forms.com' not in ap)
 print('  role cards link to apply:', read('volunteer.html').count('volunteer-apply.html'))
+
+print('=== 13. Chapter application form (Google Form) ===')
+ch = read('chapter.html')
+print('  Google Form link:',
+      'https://docs.google.com/forms/d/e/1FAIpQLSe08oqcJLxRdHqwLXNRJChOa4XY9rj7rYFEo2MOFmsrSRPc3Q/viewform' in ch)
+print('  opens in new tab:', 'target="_blank"' in ch)
