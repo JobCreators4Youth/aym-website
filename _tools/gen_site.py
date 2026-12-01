@@ -606,43 +606,46 @@ page("about.html", "About AYM", "Our vision, mission, solution and the history o
 # ==========================================================================
 TEAM = hero_page(
   "Our Team",
-  "Inspired by History. <em>Led by Youth.</em>",
-  "Rooted in the visionary governance of African history, driven today by young leaders transforming communities across the continent.",
+  "Leadership Committed to <em>African Youth</em>",
+  "AYM is guided by leaders and contributors dedicated to creating opportunity, strengthening communities, and supporting youth-led progress across Africa and the diaspora.",
   "assets/img/about2-1.png", "About / Team"
 ) + f"""
 <section class="section">
-  <div class="container">
-    <div>
-      <span class="eyebrow">Our Founder</span>
-      <h2>The Legacy of Askia the Great</h2>
-      <p class="lead">Abu-Hassan Koroma named the Twenty-First Century African Youth Movement after Askia the Great (Askia Mohammad I), the 15th-century ruler of the Songhai Empire whose reign brought education, trade, and prosperity across West Africa.</p>
-      <p class="muted">Askia the Great expanded the empire's territory and organized its administration into provinces headed by governors. He standardized trade, weights and measures, and established a system of central taxation. He was a devout Muslim and a patron of education, opening schools and encouraging learning; the University of Sankore at Timbuktu flourished under his reign, becoming a center of scholarship.</p>
-      <p class="muted">By drawing on this legacy, AYM treats African youth as active leaders today—capable of driving immediate social and economic progress.</p>
-      <div class="pullquote">"AYM is a movement to harness the energy, creativity, and determination of African youth, treating them as active leaders today who can drive immediate social and economic progress."</div>
-    </div>
+  <div class="container" style="max-width:820px">
+    <span class="eyebrow">Founder</span>
+    <h2>Abu-Hassan Koroma</h2>
+    <p class="person__role" style="margin-bottom:1rem">Founder &amp; Chief Executive Officer</p>
+    <p class="lead">By drawing on this legacy, AYM treats African youth as active leaders today—capable of driving immediate social and economic progress.</p>
+    <div class="pullquote">"AYM is a movement to harness the energy, creativity, and determination of African youth, treating them as active leaders today who can drive immediate social and economic progress."</div>
   </div>
 </section>
 
 <section class="section section--cream">
-  <div class="container center"><span class="eyebrow">Get Involved</span><h2>Feel like getting into the whole process?</h2><p class="mt-2"><a class="btn btn--brand" href="volunteer.html">Get Involved →</a></p></div>
-</section>
-
-<section class="section">
   <div class="container">
-    <div class="section__head center"><span class="eyebrow">Leadership</span><h2>Meet the rest of the team behind everything</h2></div>
-    <div class="grid grid-4">
-      <div class="person"><div class="person__avatar">AK</div><h3>Abu-Hassan Koroma</h3><span class="person__role">Founder &amp; CEO</span></div>
-      <div class="person"><div class="person__avatar">DG</div><h3>Dennis Charles Glover</h3><span class="person__role">Executive Senior Vice President &amp; COO</span></div>
-      <div class="person"><div class="person__avatar">CF</div><h3>Chief Financial Officer</h3><span class="person__role">Finance</span></div>
-      <div class="person"><div class="person__avatar">PH</div><h3>Philanthropy Lead</h3><span class="person__role">Development</span></div>
-      <div class="person"><div class="person__avatar">ED</div><h3>Executive Director</h3><span class="person__role">Programs</span></div>
-      <div class="person"><div class="person__avatar">BM</div><h3>Board Member</h3><span class="person__role">Governance</span></div>
-      <div class="person"><div class="person__avatar">SL</div><h3>Sierra Leone Team</h3><span class="person__role">Local Operations</span></div>
-      <div class="person"><div class="person__avatar">+</div><h3>Join the team</h3><span class="person__role"><a href="volunteer.html">Volunteer with us →</a></span></div>
+    <div class="section__head center">
+      <span class="eyebrow">Leadership</span>
+      <h2>The People Behind AYM</h2>
+      <p class="lead">Our leadership brings together vision, operational experience, and a shared commitment to AYM's mission.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="person"><div class="person__avatar">AK</div><div class="person__body"><h3>Abu-Hassan Koroma</h3><span class="person__role">Founder &amp; Chief Executive Officer</span></div></div>
+      <div class="person"><div class="person__avatar">DG</div><div class="person__body"><h3>Dennis Charles Glover</h3><span class="person__role">Executive Senior Vice President &amp; Chief Operating Officer</span></div></div>
     </div>
   </div>
 </section>
-""" + CONTACT_CTA
+
+<section class="section">
+  <div class="container center" style="max-width:820px">
+    <span class="eyebrow">Join Our Work</span>
+    <h2>Contribute Your Expertise</h2>
+    <p class="lead">AYM works with volunteers, partners, and community leaders who share our commitment to African youth. If you would like to contribute your skills or collaborate with our team, we welcome your involvement.</p>
+    <div class="flex mt-2" style="justify-content:center">
+      <a class="btn btn--brand" href="volunteer.html">Volunteer With Us</a>
+      <a class="btn btn--outline" href="contact.html">Contact Us</a>
+    </div>
+  </div>
+</section>
+"""
 
 page("about-team.html", "About the Team", "Meet the founder and leadership behind the Twenty-First Century African Youth Movement.", TEAM, "about")
 
