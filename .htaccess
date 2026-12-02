@@ -1,0 +1,111 @@
+RedirectMatch 301 ^/home-old/?$ /index.html
+RedirectMatch 301 ^/test/?$ /index.html
+
+RedirectMatch 301 ^/about-us/?$ /about.html
+RedirectMatch 301 ^/mission/?$ /about.html#mission
+RedirectMatch 301 ^/history/?$ /about.html#history
+RedirectMatch 301 ^/askia-the-great/?$ /about.html
+RedirectMatch 301 ^/leadership/?$ /about-team.html
+RedirectMatch 301 ^/star-contributors/?$ /about-team.html
+
+RedirectMatch 301 ^/where-we-work/?$ /where-we-work.html
+RedirectMatch 301 ^/aym-in-africa/?$ /where-we-work.html
+RedirectMatch 301 ^/aym-africa-outreach/?$ /where-we-work.html
+RedirectMatch 301 ^/aym-in-usa/?$ /where-usa.html
+RedirectMatch 301 ^/aym-in-uk/?$ /where-uk.html
+RedirectMatch 301 ^/aym-in-sierra-leone/?$ /where-sierra-leone.html
+RedirectMatch 301 ^/aym-in-africa-rwanda/?$ /where-rwanda.html
+RedirectMatch 301 ^/aym-kenya-chapter/?$ /where-kenya.html
+
+RedirectMatch 301 ^/our-work/?$ /projects.html
+RedirectMatch 301 ^/projects/?$ /projects.html
+RedirectMatch 301 ^/our-priorities/?$ /opportunity-sectors.html
+
+RedirectMatch 301 ^/art/?$ /focus-art.html
+RedirectMatch 301 ^/music-project/?$ /focus-art.html
+RedirectMatch 301 ^/creative-arts-and-expression-including-music-fine-art-acting/?$ /focus-art.html
+RedirectMatch 301 ^/agriculture/?$ /focus-agriculture.html
+RedirectMatch 301 ^/ecotourism/?$ /focus-ecotourism.html
+RedirectMatch 301 ^/environmental-sustainability-and-conservation/?$ /focus-ecotourism.html
+RedirectMatch 301 ^/forest-safari-a-journey-into-the-wild/?$ /focus-ecotourism-forest-safari.html
+RedirectMatch 301 ^/unwind-on-the-beautiful-shores-of-moseleh-beach/?$ /focus-ecotourism.html
+RedirectMatch 301 ^/hobby-fishing-sierra-leone-reconnect-with-nature/?$ /focus-ecotourism.html
+RedirectMatch 301 ^/explore-sierra-leone-hidden-waterfalls/?$ /focus-ecotourism.html
+RedirectMatch 301 ^/dugout-canoe-paddling-navigate-the-jong-river/?$ /focus-ecotourism.html
+RedirectMatch 301 ^/cultural-interaction-meet-the-locals/?$ /focus-ecotourism.html
+RedirectMatch 301 ^/traditional-african-cuisine-savor-the-flavors-of-sierra-leone/?$ /focus-ecotourism.html
+RedirectMatch 301 ^/traditional-african-dinner-an-evening-of-flavor-and-culture/?$ /focus-ecotourism.html
+RedirectMatch 301 ^/education/?$ /focus-education.html
+RedirectMatch 301 ^/stem-education-science-technology-engineering-and-mathematics/?$ /focus-education.html
+RedirectMatch 301 ^/entrepreneurship/?$ /focus-entrepreneurship.html
+RedirectMatch 301 ^/entrepreneurship-and-business-development/?$ /focus-entrepreneurship.html
+RedirectMatch 301 ^/technology/?$ /focus-technology.html
+RedirectMatch 301 ^/healthcare/?$ /focus-health.html
+RedirectMatch 301 ^/health-and-wellness-promotion/?$ /focus-health.html
+RedirectMatch 301 ^/leadership-and-civic-engagement/?$ /opportunity-sectors.html
+RedirectMatch 301 ^/sports-and-athletics/?$ /opportunity-sectors.html
+RedirectMatch 301 ^/social-justice-and-advocacy/?$ /opportunity-sectors.html
+
+RedirectMatch 301 ^/events/?$ /events.html
+RedirectMatch 301 ^/events/past-events/?$ /events.html
+RedirectMatch 301 ^/events/past-events/representations-of-violence-2/?$ /events.html
+RedirectMatch 301 ^/masking-spirits-across-the-seas/?$ /events.html
+RedirectMatch 301 ^/mattru-jong-project-pioneer-summit/?$ /events.html
+RedirectMatch 301 ^/hoga/?$ /events.html
+RedirectMatch 301 ^/hoga-125th-anniversary/?$ /events.html
+RedirectMatch 301 ^/etn_category/?$ /events.html
+RedirectMatch 301 ^/etn-tags/?$ /events.html
+RedirectMatch 301 ^/etn-speaker-category/?$ /events.html
+RedirectMatch 301 ^/imagining-africa/?$ /imagining-africa.html
+
+RedirectMatch 301 ^/volunteer/?$ /volunteer.html
+RedirectMatch 301 ^/take-action/?$ /volunteer.html
+RedirectMatch 301 ^/building-an-aym-chapter/?$ /chapter.html
+RedirectMatch 301 ^/membership-account/?$ /chapter.html
+RedirectMatch 301 ^/membership-account/.*$ /chapter.html
+RedirectMatch 301 ^/login/?$ /chapter.html
+RedirectMatch 301 ^/fiscal-sponsorships/?$ /donate.html
+
+RedirectMatch 301 ^/donate/?$ /donate.html
+RedirectMatch 301 ^/donate1/?$ /donate.html
+RedirectMatch 301 ^/see-all-campaigns/?$ /donate.html
+
+RedirectMatch 301 ^/shop/?$ /store.html
+RedirectMatch 301 ^/aym-shop/?$ /store.html
+RedirectMatch 301 ^/cart/?$ /store.html
+RedirectMatch 301 ^/checkout/?$ /store.html
+RedirectMatch 301 ^/my-account/?$ /store.html
+
+RedirectMatch 301 ^/privacy-policy/?$ /privacy.html
+RedirectMatch 301 ^/cookie-policy/?$ /privacy.html
+RedirectMatch 301 ^/terms-and-conditions/?$ /terms.html
+RedirectMatch 301 ^/contact/?$ /contact.html
+
+RedirectMatch 301 ^/aym-blog/?$ /blog.html
+RedirectMatch 301 ^/an-unforgettable-journey-with-aym-volunteers-in-mattru-jong/?$ /blog-an-unforgettable-journey-with-aym-volunteers-in-mattru-jong.html
+RedirectMatch 301 ^/annie-carlson-joins-aym-as-volunteer-video-editor/?$ /blog-annie-carlson-joins-aym-as-volunteer-video-editor.html
+RedirectMatch 301 ^/art-and-healing-the-sierra-leone-civil-war-exhibition/?$ /blog-art-and-healing-the-sierra-leone-civil-war-exhibition.html
+RedirectMatch 301 ^/building-the-twenty-first-century-african-youth-movement-aymvirtual-conference-on-youth-employment-and-righteous-ragefirst-annual-virtual-conference/?$ /blog-building-the-twenty-first-century-african-youth-movement-aymvirtual-conference-on-youth-employment-and-righteous-ragefirst-annual-virtual-conference.html
+RedirectMatch 301 ^/empowering-african-youth-through-web-design/?$ /blog-empowering-african-youth-through-web-design.html
+RedirectMatch 301 ^/empowering-migrant-youth-luisa-fernandas-story-of-hope-and-action/?$ /blog-empowering-migrant-youth-luisa-fernandas-story-of-hope-and-action.html
+RedirectMatch 301 ^/empowering-sierra-leones-youth-through-vocational-training/?$ /blog-empowering-sierra-leones-youth-through-vocational-training.html
+RedirectMatch 301 ^/empowering-youth-employment-in-sub-saharan-africa-unlocking-potential-throughstrategic-action/?$ /blog-empowering-youth-employment-in-sub-saharan-africa-unlocking-potential-throughstrategic-action.html
+RedirectMatch 301 ^/imagining-africa-building-artistic-bridges-through-perception/?$ /blog-imagining-africa-building-artistic-bridges-through-perception.html
+RedirectMatch 301 ^/mattru-jong-is-a-hidden-gem-for-ecotourism-and-economic-opportunities/?$ /blog-mattru-jong-is-a-hidden-gem-for-ecotourism-and-economic-opportunities.html
+RedirectMatch 301 ^/meet-the-future-content-creators-of-aym/?$ /blog-meet-the-future-content-creators-of-aym.html
+RedirectMatch 301 ^/petroleum-engineer-excels-in-well-analysis-and-team-leadership/?$ /blog-petroleum-engineer-excels-in-well-analysis-and-team-leadership.html
+RedirectMatch 301 ^/raila-odingas-vision-empowering-africas-youth-for-unity/?$ /blog-raila-odingas-vision-empowering-africas-youth-for-unity.html
+RedirectMatch 301 ^/rwandan-youth-in-african-youth-movement/?$ /blog-rwandan-youth-in-african-youth-movement.html
+RedirectMatch 301 ^/seek-impact-not-popularity-bishop-oyedepos-timeless-wisdom/?$ /blog-seek-impact-not-popularity-bishop-oyedepos-timeless-wisdom.html
+RedirectMatch 301 ^/the-black-race-and-leadership-prof-peter-okebukolas-lecture-at-covenant-university-marks-bishop-oyedepos-70th-birthday/?$ /blog-the-black-race-and-leadership-prof-peter-okebukolas-lecture-at-covenant-university-marks-bishop-oyedepos-70th-birthday.html
+RedirectMatch 301 ^/the-sierra-leone-paramount-chief-who-bridged-worlds/?$ /blog-the-sierra-leone-paramount-chief-who-bridged-worlds.html
+RedirectMatch 301 ^/there-must-be-a-shift-in-our-education-system-says-bishop-oyedepo-during-70th-birthday-lecture/?$ /blog-there-must-be-a-shift-in-our-education-system-says-bishop-oyedepo-during-70th-birthday-lecture.html
+RedirectMatch 301 ^/twenty-first-century-african-youth-movement-new-logo/?$ /blog-twenty-first-century-african-youth-movement-new-logo.html
+
+RedirectMatch 301 ^/aym-blog/.*$ /blog.html
+RedirectMatch 301 ^/category/.*$ /blog.html
+RedirectMatch 301 ^/tag/.*$ /blog.html
+RedirectMatch 301 ^/author/.*$ /blog.html
+RedirectMatch 301 ^/product/.*$ /store.html
+RedirectMatch 301 ^/shop/.*$ /store.html
+RedirectMatch 301 ^/events/.*$ /events.html
