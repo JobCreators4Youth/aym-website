@@ -105,7 +105,7 @@ FOOTER = """
       <div class="flex">
         <a class="btn btn--brand" href="donate.html">Donate</a>
         <a class="btn btn--ghost" href="volunteer.html">Volunteer</a>
-        <a class="btn btn--ghost" href="store.html">Shop</a>
+        <a class="btn btn--ghost" href="https://www.old.aym-inc.org/aym-shop/" target="_blank" rel="noopener noreferrer">Shop</a>
       </div>
     </div>
   </div>
@@ -237,7 +237,7 @@ def cta_trio():
         <div class="card__body">
           <h3 class="card__title">Want to explore our extensive array of products?</h3>
           <p class="card__text">Each purchase gives purpose and supports youth-led programs.</p>
-          <a class="card__link" href="store.html">Explore Store →</a>
+          <a class="card__link" href="https://www.old.aym-inc.org/aym-shop/" target="_blank" rel="noopener noreferrer">Explore Store →</a>
         </div>
       </div>
     </div>
@@ -371,7 +371,7 @@ HERO_QUICK_NAV = """
       <span class="hero-quick-nav__copy"><span class="hero-quick-nav__title">Start a Chapter</span><span class="hero-quick-nav__desc">Lead in your community</span></span>
       <span class="hero-quick-nav__arrow" aria-hidden="true">↗</span>
     </a>
-    <a class="hero-quick-nav__item" href="store.html">
+    <a class="hero-quick-nav__item" href="https://www.old.aym-inc.org/aym-shop/" target="_blank" rel="noopener noreferrer">
       <span class="hero-quick-nav__bullet" aria-hidden="true"></span>
       <span class="hero-quick-nav__copy"><span class="hero-quick-nav__title">Impact Shop</span><span class="hero-quick-nav__desc">Wear the movement</span></span>
       <span class="hero-quick-nav__arrow" aria-hidden="true">↗</span>
@@ -470,7 +470,7 @@ LANDING = hero_page(
       <p class="lead">Twenty-First Century African Youth Movement works with rural youth through technology programs that build practical skills for work, enterprise and community leadership.</p>
       <div class="grid grid-2 mt-2">
         <div><h3>Start a Chapter at AYM</h3><p class="muted">Move from volunteering to proposing community-led enterprise ideas. Any hiring, revenue activity or funding requires approved plans and governance.</p><a class="btn--link" href="chapter.html">Start a Chapter →</a></div>
-        <div><h3>Contribute by buying goods</h3><p class="muted">Host local events, participate in the African Lecture Series, and collaborate on continent-wide initiatives with leaders across Africa.</p><a class="btn--link" href="store.html">View Store →</a></div>
+        <div><h3>Contribute by buying goods</h3><p class="muted">Host local events, participate in the African Lecture Series, and collaborate on continent-wide initiatives with leaders across Africa.</p><a class="btn--link" href="https://www.old.aym-inc.org/aym-shop/" target="_blank" rel="noopener noreferrer">View Store →</a></div>
       </div>
     </div>
     <div class="split__media"><img src="assets/img/landing-page01-1.png" alt="AYM youth at work"></div>
