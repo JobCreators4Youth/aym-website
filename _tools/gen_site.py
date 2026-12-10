@@ -870,11 +870,11 @@ VOLUNTEERS = hero_page(
     <div class="grid grid-2 volunteer-grid">
       <article class="volunteer-card">
         <div class="volunteer-card__portrait"><img src="assets/img/volunteers/tochukwu-mesigo.png" alt="Portrait of Tochukwu Mesigo"></div>
-        <div class="volunteer-card__body"><span class="eyebrow">AYM Volunteer</span><h3>Tochukwu Mesigo</h3><p class="volunteer-card__location">Web Developer</p><p class="volunteer-card__location">Nigeria</p><p>Volunteer contribution details coming soon.</p></div>
+        <div class="volunteer-card__body"><span class="eyebrow">AYM Volunteer</span><h3>Tochukwu Mesigo</h3><p class="volunteer-card__location">Web Developer</p><p class="volunteer-card__location">Nigeria</p></div>
       </article>
       <article class="volunteer-card">
         <div class="volunteer-card__portrait volunteer-card__portrait--alt" aria-hidden="true"><span>02</span><small>Portrait coming soon</small></div>
-        <div class="volunteer-card__body"><span class="eyebrow">AYM Volunteer</span><h3>Ishani Kanapathipillai</h3><p class="volunteer-card__location">Web Developer</p><p class="volunteer-card__location">Sri Lanka</p><p>Volunteer contribution details coming soon.</p></div>
+        <div class="volunteer-card__body"><span class="eyebrow">AYM Volunteer</span><h3>Ishani Kanapathipillai</h3><p class="volunteer-card__location">Web Developer</p><p class="volunteer-card__location">Sri Lanka</p></div>
       </article>
     </div>
   </div>
