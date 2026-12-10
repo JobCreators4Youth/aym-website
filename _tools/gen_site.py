@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Builds the AYM static website (redesign matching the Figma file)."""
 import os
 
@@ -75,6 +75,7 @@ def head(title, desc, active=""):
         <div class="dropdown">
           <a href="share-your-story.html">Share Your Story</a>
           <a href="volunteer.html">Volunteer</a>
+          <a href="volunteers.html">Volunteer Appreciation</a>
           <a href="volunteer-apply.html" class="dropdown__sub">Volunteer Application</a>
           <a href="volunteer-fellowship.html" class="dropdown__sub">AYM Youth Fellowship</a>
           <a href="chapter.html">Build a Team</a>
@@ -163,6 +164,7 @@ FOOTER = """
           <li><a href="contact.html">Contact</a></li>
           <li><a href="projects.html">Our Work</a></li>
           <li><a href="volunteer.html">Get Involved</a></li>
+          <li><a href="volunteers.html">Volunteers</a></li>
           <li><a href="store.html">Impact Store</a></li>
         </ul>
       </div>
@@ -840,6 +842,64 @@ VOL = hero_page(
 ]) + CONTACT_CTA
 page("volunteer.html", "Volunteer", "Volunteer with AYM and drive real impact across Africa.", VOL, "volunteer")
 
+# ===========================================================================
+# PAGE: VOLUNTEERS  (appreciation and volunteer directory)
+# ===========================================================================
+VOLUNTEERS = hero_page(
+  "Volunteer Appreciation",
+  "Driven by Purpose, <em>Powered by Them.</em>",
+  "We celebrate the people who give their time and talents to help young people and communities thrive.",
+  "assets/img/volunteer-1.png", "Get Involved / Volunteer Appreciation",
+  actions='<a class="btn btn--accent" href="#volunteer-list">Meet Our Volunteers</a><a class="btn btn--ghost" href="volunteer-apply.html">Become a Volunteer</a>', cls=" volunteer-hero"
+) + """
+<section class="volunteer-impact" aria-label="Volunteer impact">
+  <div class="container volunteer-impact__grid">
+    <div><strong>People first</strong><span>Local voices lead our work</span></div>
+    <div><strong>Skills shared</strong><span>Time and talents in action</span></div>
+    <div><strong>Community led</strong><span>Work shaped with communities</span></div>
+    <div><strong>Lasting impact</strong><span>Building brighter futures together</span></div>
+  </div>
+</section>
+
+<section class="section" id="volunteer-list">
+  <div class="container">
+    <div class="volunteer-directory-head">
+      <div><span class="eyebrow">Volunteer Directory</span><h2>Meet Our Volunteers</h2><p class="lead">A small thank you to the people behind the work.</p></div>
+      <span class="volunteer-count">2 volunteers</span>
+    </div>
+    <div class="grid grid-2 volunteer-grid">
+      <article class="volunteer-card">
+        <div class="volunteer-card__portrait"><img src="assets/img/volunteers/tochukwu-mesigo.png" alt="Portrait of Tochukwu Mesigo"></div>
+        <div class="volunteer-card__body"><span class="eyebrow">AYM Volunteer</span><h3>Tochukwu Mesigo</h3><p class="volunteer-card__location">Web Developer</p><p class="volunteer-card__location">Nigeria</p><p>Volunteer contribution details coming soon.</p></div>
+      </article>
+      <article class="volunteer-card">
+        <div class="volunteer-card__portrait volunteer-card__portrait--alt" aria-hidden="true"><span>02</span><small>Portrait coming soon</small></div>
+        <div class="volunteer-card__body"><span class="eyebrow">AYM Volunteer</span><h3>Ishani Kanapathipillai</h3><p class="volunteer-card__location">Web Developer</p><p class="volunteer-card__location">Sri Lanka</p><p>Volunteer contribution details coming soon.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream">
+  <div class="container">
+    <div class="section__head"><span class="eyebrow">Voices &amp; Stories</span><h2>Volunteer stories</h2><p class="lead">Read more about the people and experiences behind AYM's volunteer work.</p></div>
+    <div class="grid grid-2 volunteer-stories">
+      <article class="volunteer-story"><img src="assets/img/blog/post-6433-cover.png" alt=""><div><span class="eyebrow">Volunteer spotlight</span><h3>Annie Carlson Joins AYM as Volunteer Video Editor</h3><a class="card__link" href="blog-annie-carlson-joins-aym-as-volunteer-video-editor.html">Read Annie's story →</a></div></article>
+      <article class="volunteer-story"><img src="assets/img/blog/post-6685-6.jpg" alt=""><div><span class="eyebrow">Volunteer experience</span><h3>An Unforgettable Journey with AYM Volunteers in Mattru Jong</h3><a class="card__link" href="blog-an-unforgettable-journey-with-aym-volunteers-in-mattru-jong.html">Read the story →</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream">
+  <div class="container center volunteer-thanks">
+    <span class="eyebrow">With gratitude</span><h2>Every contribution moves us forward.</h2>
+    <p class="lead">Thank you to every volunteer who shares their time, care, and skills with the African Youth Movement.</p>
+    <a class="btn btn--brand" href="volunteer.html">Explore Volunteer Opportunities</a>
+  </div>
+</section>
+"""
+page("volunteers.html", "Volunteer Appreciation", "Meet the volunteers who share their time and skills with the African Youth Movement.", VOLUNTEERS, "volunteer")
+
 # ==========================================================================
 # PAGE: VOLUNTEER-APPLY  (links to the Google Form application)
 # ==========================================================================
@@ -893,6 +953,7 @@ APPLY = hero_page(
     <h2>Volunteer application form</h2>
     <p class="lead">The application opens in a new tab as a Google Form. Tell us about your skills, interests, and availability, and our volunteer team will follow up.</p>
     <p class="mt-2"><a class="btn btn--accent btn--lg" href="https://docs.google.com/forms/d/e/1FAIpQLScsHtJbTIk4SqPy2xbkyR6PG7fG7P8aHq2pp594Fxto2mFarg/viewform" target="_blank" rel="noopener noreferrer">Start Application</a></p>
+    <aside class="volunteer-invite"><div><strong>Meet the volunteers behind our work</strong><span>See the people and stories that make AYM's mission possible.</span></div><a class="btn btn--outline" href="volunteers.html">Meet Our Volunteers</a></aside>
     <p class="small muted">Prefer email? Contact <a href="mailto:info@aym-inc.org">info@aym-inc.org</a>.</p>
   </div>
 </section>
