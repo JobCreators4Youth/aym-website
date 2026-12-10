@@ -22,7 +22,7 @@ def head(title, desc, active=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261210-volunteers">
 <link rel="icon" type="image/png" href="assets/img/logo.png">
 </head>
 <body>
@@ -880,23 +880,28 @@ VOLUNTEERS = hero_page(
   </div>
 </section>
 
-<section class="section section--cream">
+<section class="section section--cream volunteer-featured">
   <div class="container">
-    <div class="section__head"><span class="eyebrow">Voices &amp; Stories</span><h2>Volunteer stories</h2><p class="lead">Read more about the people and experiences behind AYM's volunteer work.</p></div>
-    <div class="grid grid-2 volunteer-stories">
-      <article class="volunteer-story"><img src="assets/img/blog/post-6433-cover.png" alt=""><div><span class="eyebrow">Volunteer spotlight</span><h3>Annie Carlson Joins AYM as Volunteer Video Editor</h3><a class="card__link" href="blog-annie-carlson-joins-aym-as-volunteer-video-editor.html">Read Annie's story →</a></div></article>
-      <article class="volunteer-story"><img src="assets/img/blog/post-6685-6.jpg" alt=""><div><span class="eyebrow">Volunteer experience</span><h3>An Unforgettable Journey with AYM Volunteers in Mattru Jong</h3><a class="card__link" href="blog-an-unforgettable-journey-with-aym-volunteers-in-mattru-jong.html">Read the story →</a></div></article>
+    <div class="volunteer-featured-head"><div><span class="eyebrow">Volunteer stories</span><h2>Featured Volunteer Stories</h2></div><a class="card__link" href="blog.html">View More Stories ↗</a></div>
+    <div class="volunteer-featured-grid">
+      <article class="volunteer-story volunteer-story--feature"><img src="assets/img/blog/post-6433-cover.png" alt=""><div class="volunteer-story__feature-copy"><span class="eyebrow">Volunteer Spotlight</span><h3>Annie Carlson Joins AYM as Volunteer Video Editor</h3><a href="blog-annie-carlson-joins-aym-as-volunteer-video-editor.html">Read Annie's story ↗</a></div></article>
+      <div class="volunteer-featured-side">
+        <article class="volunteer-story volunteer-story--compact"><img src="assets/img/blog/post-6685-6.jpg" alt=""><div><span class="eyebrow">Volunteer Experience</span><h3>An Unforgettable Journey with AYM Volunteers in Mattru Jong</h3><a href="blog-an-unforgettable-journey-with-aym-volunteers-in-mattru-jong.html">Read the story ↗</a></div></article>
+        <article class="volunteer-story volunteer-story--compact"><img src="assets/img/blog/post-8009-cover.jpg" alt=""><div><span class="eyebrow">Skills in Action</span><h3>Empowering African Youth Through Web Design</h3><a href="blog-empowering-african-youth-through-web-design.html">Read the story ↗</a></div></article>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section section--cream">
-  <div class="container center volunteer-thanks">
-    <span class="eyebrow">With gratitude</span><h2>Every contribution moves us forward.</h2>
-    <p class="lead">Thank you to every volunteer who shares their time, care, and skills with the African Youth Movement.</p>
-    <a class="btn btn--brand" href="volunteer.html">Explore Volunteer Opportunities</a>
+<section class="volunteer-action-band"><img class="volunteer-action-band__bg" src="assets/img/volunteers/aym-community-work.jpg" alt=""><div class="container volunteer-action-band__inner">
+  <h2>Extinguishing Poverty through<br>Innovative Strategies</h2>
+  <div class="volunteer-action-grid">
+    <article><h3>Contribute to our fundraising</h3><p>Support community-led programs and opportunities for African youth.</p><a class="btn btn--accent" href="donate.html">Donate now</a></article>
+    <article><h3>Start an AYM Chapter Today</h3><p>Build a local team and grow youth-led impact in your community.</p><a class="btn btn--accent" href="chapter.html">Start now</a></article>
+    <article><h3>Apply as a Volunteer Today</h3><p>Bring your skills and energy to programs led by young people.</p><a class="btn btn--accent" href="volunteer-apply.html">Join us</a></article>
+    <article><h3>Contribute by buying goods</h3><p>Shop AYM goods and support youth-led programs with every purchase.</p><a class="btn btn--accent" href="https://www.old.aym-inc.org/aym-shop/" target="_blank" rel="noopener noreferrer">Purchase</a></article>
   </div>
-</section>
+</div></section>
 """
 page("volunteers.html", "Volunteer Appreciation", "Meet the volunteers who share their time and skills with the African Youth Movement.", VOLUNTEERS, "volunteer")
 
